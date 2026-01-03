@@ -1,0 +1,308 @@
+/* ===============================
+   RESET & TEMEL
+   =============================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f4f6fb;
+  color: #111827;
+  min-height: 100vh;
+}
+
+/* ===============================
+   ANA KAPSAYICI
+   =============================== */
+
+#app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+/* ===============================
+   HEADER
+   =============================== */
+
+#app-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+#app-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+#app-header p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #6b7280;
+}
+
+/* ===============================
+   SECTİON GENEL
+   =============================== */
+
+section {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+section h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* ===============================
+   TARİH SEÇİMİ (CUSTOM DROPDOWN)
+   =============================== */
+
+.date-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.date-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-box label {
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+/* ---- custom select ---- */
+
+.custom-select {
+  position: relative;
+  user-select: none;
+}
+
+.custom-select.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.selected-value {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.selected-value::after {
+  content: "▾";
+  float: right;
+  color: #6b7280;
+}
+
+.custom-select.open .selected-value::after {
+  content: "▴";
+}
+
+.options {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  max-height: 220px;
+  overflow-y: auto;
+  display: none;
+  z-index: 50;
+}
+
+.custom-select.open .options {
+  display: block;
+}
+
+.option {
+  padding: 12px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #f1f5f9;
+}
+
+.option.selected {
+  background: #e0e7ff;
+  font-weight: 600;
+}
+
+/* ===============================
+   INPUT ALANLARI
+   =============================== */
+
+.input-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.input-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-box label {
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.input-box input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+}
+
+.input-box input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* ===============================
+   BUTONLAR
+   =============================== */
+
+button {
+  margin-top: 24px;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:not(.delete-btn):hover {
+  box-shadow: 0 12px 28px rgba(37,99,235,0.5);
+}
+
+#save-day-btn {
+  margin-top: 28px;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  box-shadow: 0 8px 20px rgba(34,197,94,0.35);
+}
+
+#save-day-btn:hover {
+  box-shadow: 0 12px 28px rgba(34,197,94,0.5);
+}
+
+/* ===============================
+   DENEME LİSTESİ
+   =============================== */
+
+#attempt-list {
+  list-style: none;
+}
+
+#attempt-list li {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* ===============================
+   DENEME SİL BUTONU
+   =============================== */
+
+.delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  position: relative;
+  top: -10px;
+
+  box-shadow: 0 6px 14px rgba(239, 68, 68, 0.35);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  box-shadow: 0 12px 28px rgba(239, 68, 68, 0.55);
+}
+
+.delete-btn:active {
+  transform: scale(0.96);
+}
+
+/* ===============================
+   FOOTER
+   =============================== */
+
+#app-footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+@media (max-width: 900px) {
+  .input-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .date-row {
+    grid-template-columns: 1fr;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+}

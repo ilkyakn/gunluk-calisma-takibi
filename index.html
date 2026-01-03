@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Günlük Çalışma Takibi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <!-- =========================
+       UYGULAMA KAPSAYICI
+       ========================= -->
+  <div id="app">
+
+    <!-- =========================
+         HEADER
+         ========================= -->
+    <header id="app-header">
+      <h1>Günlük Çalışma Takibi</h1>
+      <p>Yıl – Ay – Gün bazlı deneme kayıt sistemi</p>
+    </header>
+
+    <!-- =========================
+         TARİH SEÇİMİ
+         (CUSTOM DROPDOWN)
+         ========================= -->
+    <section id="date-section">
+
+      <h2>Tarih Seç</h2>
+
+      <div class="date-row">
+
+        <!-- YIL -->
+        <div class="date-box">
+          <label>Yıl</label>
+          <div class="custom-select" id="year-select">
+            <div class="selected-value" id="year-selected">Yıl seç</div>
+            <div class="options" id="year-options"></div>
+          </div>
+        </div>
+
+        <!-- AY -->
+        <div class="date-box">
+          <label>Ay</label>
+          <div class="custom-select disabled" id="month-select">
+            <div class="selected-value" id="month-selected">Ay seç</div>
+            <div class="options" id="month-options"></div>
+          </div>
+        </div>
+
+        <!-- GÜN -->
+        <div class="date-box">
+          <label>Gün</label>
+          <div class="custom-select disabled" id="day-select">
+            <div class="selected-value" id="day-selected">Gün seç</div>
+            <div class="options" id="day-options"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         DENEME EKLEME
+         ========================= -->
+    <section id="attempt-section">
+
+      <h2>Deneme Ekle</h2>
+
+      <div class="input-row">
+
+        <div class="input-box">
+          <label for="keystrokes-input">Tuş Vuruşu</label>
+          <input type="number" id="keystrokes-input" placeholder="Örn: 1150">
+        </div>
+
+        <div class="input-box">
+          <label for="correct-input">Doğru Kelime</label>
+          <input type="number" id="correct-input" placeholder="Örn: 148">
+        </div>
+
+        <div class="input-box">
+          <label for="wrong-input">Yanlış Kelime</label>
+          <input type="number" id="wrong-input" placeholder="Örn: 12">
+        </div>
+
+        <div class="input-box">
+          <label for="total-input">Toplam Kelime</label>
+          <input type="number" id="total-input" placeholder="Örn: 160">
+        </div>
+
+      </div>
+
+      <button id="add-attempt-btn">
+        Denemeyi Ekle
+      </button>
+
+    </section>
+
+    <!-- =========================
+         DENEME LİSTESİ
+         ========================= -->
+    <section id="attempt-list-section">
+
+      <h2>Denemeler</h2>
+
+      <ul id="attempt-list">
+        <!-- JS ile doldurulacak -->
+      </ul>
+
+      <div id="no-attempt-message">
+        Henüz deneme eklenmedi.
+      </div>
+
+    </section>
+
+    <!-- =========================
+         GÜN KAYDI
+         ========================= -->
+    <section id="save-section">
+
+      <div class="input-box">
+        <label for="minutes-input">Çalışma Süresi (dk)</label>
+        <input type="number" id="minutes-input" placeholder="Örn: 45">
+      </div>
+
+      <button id="save-day-btn">
+        Günü Kaydet
+      </button>
+
+      <div id="save-status-message">
+        <!-- JS mesajları -->
+      </div>
+
+    </section>
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+    <footer id="app-footer">
+      <p>Kişisel kullanım için sade çalışma takip aracı</p>
+    </footer>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
